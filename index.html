@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="المكتبة الهندسية — دولاب خشبي مضاء بتروس دوّارة ومخططات: 15 تخصصًا هندسيًا بتجارب وحاسبات، 6 كتب، 9 أدراج، عدة المهندس، اختبار وبطاقات تعلم.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230e2a47'/%3E%3Ccircle cx='50' cy='50' r='26' fill='none' stroke='%23f2b01e' stroke-width='14' stroke-dasharray='10 7'/%3E%3Ccircle cx='50' cy='50' r='10' fill='%23f2b01e'/%3E%3C/svg%3E">
+<title>المكتبة الهندسية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f4efe6;--ink:#241708;--card:#fffaf1;--wood:#7a4a22;--wood2:#54300f;--wood3:#9a6533;--cork:#c9995e;--gold:#f2b01e;--orange:#e8641c;--navy:#0e2a47;--blue:#1663b8;--cream:#f7e7c7;--line:#e6d6bd;--shadow:0 22px 44px rgba(36,23,8,.30);--bottom-padding:0px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Tajawal,"Segoe UI",Tahoma,sans-serif;overflow-x:clip;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3{font-family:Lalezar,Tajawal,sans-serif;font-weight:400;line-height:1.2;margin:0 0 .35em}
+button,input{font:inherit}button{cursor:pointer;border:0;color:inherit;min-height:42px;background:none}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:8px}
+a{color:#9a4a08;font-weight:800}
+.wrap{max-width:1120px;margin:auto;padding:0 16px}
+.cork{background-color:var(--cork);background-image:radial-gradient(#8a5a2b 1px,transparent 1.6px),radial-gradient(#e6c08c 1px,transparent 1.6px),radial-gradient(rgba(255,255,255,.16) 1px,transparent 2px);background-size:7px 7px,11px 11px,17px 17px;background-position:0 0,3px 5px,6px 2px}
+/* ===== المشهد: مخطط أزرق + دولاب ===== */
+.scene{position:relative;overflow:hidden;padding:26px 0 52px;background:
+ linear-gradient(rgba(140,200,255,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(140,200,255,.13) 1px,transparent 1px),
+ linear-gradient(rgba(140,200,255,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(140,200,255,.22) 1px,transparent 1px),
+ linear-gradient(180deg,#0a2240 0,#123a63 46%,#2c5f8f 72%,#f4efe6 100%);
+ background-size:26px 26px,26px 26px,130px 130px,130px 130px,100% 100%}
+#sparks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.dust{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.dust i{position:absolute;bottom:-14px;border-radius:50%;background:radial-gradient(circle,#fffbe8,rgba(255,251,232,0) 70%);animation:rise linear infinite;opacity:0}
+@keyframes rise{0%{transform:translateY(0) translateX(0);opacity:0}12%{opacity:.85}100%{transform:translateY(-105vh) translateX(34px);opacity:0}}
+.gears{position:absolute;top:8px;inset-inline-start:2%;width:190px;height:150px;pointer-events:none;opacity:.95}
+.gear{transform-origin:center;transform-box:fill-box}
+.g1{animation:spin 14s linear infinite}.g2{animation:spinR 9.4s linear infinite}.g3{animation:spin 7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes spinR{to{transform:rotate(-360deg)}}
+.blueprint{position:absolute;top:14px;inset-inline-end:1%;width:min(330px,44vw);pointer-events:none;opacity:.9}
+.blueprint path,.blueprint circle{stroke:#bfe3ff;fill:none;stroke-width:2;stroke-linecap:round;stroke-dasharray:900;stroke-dashoffset:900;animation:draw 7s ease-in-out infinite alternate}
+.blueprint .thin{stroke-width:1;stroke-dasharray:5 6;animation:none;stroke-dashoffset:0;opacity:.65}
+@keyframes draw{0%{stroke-dashoffset:900}55%,100%{stroke-dashoffset:0}}
+.hero{text-align:center;color:#fff;position:relative;z-index:2;padding:8px 10px 4px}
+.hero .badge{display:inline-block;background:rgba(242,176,30,.16);border:1.5px solid rgba(242,176,30,.75);color:#ffd97a;border-radius:999px;padding:3px 16px;font-weight:800;font-size:.92rem}
+.hero h1{font-size:clamp(2.6rem,9vw,4.6rem);margin:.12em 0 0;text-shadow:0 4px 0 rgba(0,0,0,.28),0 14px 34px rgba(0,0,0,.45)}
+.hero h1 .gold{color:var(--gold)}
+.hero p{margin:.2em auto .6em;max-width:640px;color:#dceeff;font-weight:500}
+.stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0 4px}
+.stats div{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(4px);border-radius:14px;padding:6px 18px;min-width:96px}
+.stats b{display:block;font-size:1.45rem;line-height:1.15;color:#ffd97a;font-family:Lalezar,Tajawal,sans-serif;font-weight:400}
+.stats span{font-size:.86rem;color:#dceeff}
+.searchbar{max-width:620px;margin:16px auto 0;position:relative;z-index:3}
+.searchbar input{width:100%;min-height:54px;border-radius:999px;border:3px solid var(--gold);padding:10px 52px 10px 20px;font-size:1.05rem;background:#fffdf7;box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.searchbar .ic{position:absolute;inset-inline-start:18px;top:50%;transform:translateY(-50%);font-size:1.3rem;pointer-events:none}
+#searchMsg{text-align:center;color:#ffe9b0;font-weight:800;min-height:1.6em;margin-top:6px}
+/* ===== الدولاب ===== */
+.cabinet{position:relative;z-index:2;max-width:1020px;margin:14px auto 0;border-radius:22px;padding:34px 20px 24px;border:10px solid var(--wood2);
+ box-shadow:var(--shadow),inset 0 0 0 4px rgba(255,220,160,.35),inset 0 0 70px rgba(90,50,10,.55)}
+.cabinet::before{content:"";position:absolute;inset:8px;border:2px dashed rgba(84,48,15,.45);border-radius:14px;pointer-events:none}
+.lamp{position:absolute;top:-6px;width:120px;text-align:center;z-index:4;pointer-events:none}
+.lamp.l1{inset-inline-start:6%}.lamp.l2{inset-inline-end:6%}
+.lamp .cord{width:4px;height:44px;background:#3a2410;margin:auto;border-radius:2px}
+.lamp .shade{width:74px;height:40px;margin:auto;background:linear-gradient(180deg,#2e6b4f,#17452f);clip-path:polygon(32% 0,68% 0,100% 100%,0 100%);border-radius:6px;position:relative}
+.lamp .bulb{width:26px;height:26px;margin:-9px auto 0;border-radius:50%;background:radial-gradient(circle,#fff8d6,#ffd34d 60%,#e89b12);box-shadow:0 0 34px 16px rgba(255,205,70,.75);animation:flicker 4.6s ease-in-out infinite}
+.lamp .cone{width:190px;height:210px;margin:-4px auto 0;background:linear-gradient(180deg,rgba(255,214,100,.34),rgba(255,214,100,0));clip-path:polygon(42% 0,58% 0,100% 100%,0 100%)}
+@keyframes flicker{0%,100%{opacity:1}88%{opacity:1}90%{opacity:.72}92%{opacity:1}96%{opacity:.85}}
+.shelf-label{text-align:center;position:relative;z-index:2}
+.shelf-label h2{color:#3d2408;font-size:clamp(1.5rem,4.6vw,2.1rem);text-shadow:0 1px 0 rgba(255,240,200,.8)}
+.shelf-label p{margin:0 0 8px;color:#5b3a14;font-weight:700}
+.spines{position:relative;z-index:2;display:grid;grid-template-columns:repeat(5,1fr);gap:12px;padding:10px 4px 4px}
+.spine{position:relative;border-radius:10px 10px 6px 6px;padding:16px 6px 12px;color:#fff;text-align:center;min-height:128px;
+ box-shadow:inset 5px 0 0 rgba(255,255,255,.28),inset -4px 0 0 rgba(0,0,0,.22),0 10px 18px rgba(60,35,5,.4);
+ transition:transform .28s cubic-bezier(.34,1.56,.64,1),box-shadow .28s;overflow:hidden}
+.spine::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 48%,transparent 62%);transform:translateX(130%);transition:transform .65s}
+.spine:hover,.spine:focus-visible{transform:translateY(-12px) rotate(-1.2deg);box-shadow:inset 5px 0 0 rgba(255,255,255,.28),0 22px 30px rgba(60,35,5,.5)}
+.spine:hover::after{transform:translateX(-130%)}
+.spine .e{font-size:2rem;display:block;line-height:1.2;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
+.spine .n{font-weight:900;font-size:.98rem;line-height:1.35;display:block;text-shadow:0 2px 3px rgba(0,0,0,.4)}
+.spine .favdot{position:absolute;top:6px;inset-inline-end:8px;color:#ffe27a;font-size:1rem;text-shadow:0 1px 3px #000}
+.plank{height:20px;margin:2px -6px 20px;border-radius:5px;background:linear-gradient(180deg,var(--wood3),var(--wood) 55%,var(--wood2));box-shadow:0 10px 16px rgba(60,35,5,.45),inset 0 2px 0 rgba(255,225,170,.6);position:relative;z-index:2}
+.books{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;position:relative;z-index:2;padding:2px 4px}
+.book{position:relative;text-align:start;border-radius:8px 16px 16px 8px;padding:18px 16px 14px;color:#fff;min-height:132px;overflow:hidden;
+ box-shadow:inset 8px 0 0 rgba(0,0,0,.28),inset 12px 0 0 rgba(255,255,255,.18),0 12px 20px rgba(60,35,5,.42);transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.book::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.5) 48%,transparent 62%);transform:translateX(130%);transition:transform .65s}
+.book:hover{transform:translateY(-9px) rotate(.8deg)}.book:hover::after{transform:translateX(-130%)}
+.book .e{font-size:1.9rem}.book h3{font-size:1.28rem;margin:.1em 0;color:#fff;text-shadow:0 2px 3px rgba(0,0,0,.35)}
+.book p{margin:0;font-size:.92rem;color:rgba(255,255,255,.92);line-height:1.55}
+.drawers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;position:relative;z-index:2;padding:2px 4px 6px}
+.drawer{position:relative;border-radius:12px;padding:20px 12px 16px;text-align:center;color:#ffe9c4;min-height:118px;
+ background:linear-gradient(180deg,var(--wood3),var(--wood) 60%,#6b3f18);border:3px solid var(--wood2);
+ box-shadow:inset 0 0 0 3px rgba(255,220,160,.28),inset 0 -14px 22px rgba(0,0,0,.32),0 10px 18px rgba(60,35,5,.4);
+ transition:transform .32s cubic-bezier(.34,1.4,.64,1),box-shadow .32s;overflow:hidden}
+.drawer:hover{transform:translateY(7px) scale(1.025);box-shadow:inset 0 0 0 3px rgba(255,220,160,.4),inset 0 16px 26px rgba(0,0,0,.45),0 4px 10px rgba(60,35,5,.4)}
+.drawer .plate{display:inline-block;background:linear-gradient(180deg,#f7e7c7,#e3c88f);color:#4a2c0c;font-weight:900;border-radius:8px;padding:3px 14px;border:2px solid #a97c34;box-shadow:0 3px 6px rgba(0,0,0,.3);font-size:1rem}
+.drawer .e{display:block;font-size:1.7rem;margin-bottom:4px}
+.drawer .handle{width:74px;height:13px;margin:12px auto 0;border-radius:999px;background:linear-gradient(180deg,#ffe9a8,#c9962e 60%,#8a6214);box-shadow:0 4px 7px rgba(0,0,0,.45),inset 0 2px 2px #fff8}
+/* ===== أقسام ===== */
+section.block{padding:44px 0 8px}
+.block h2{font-size:clamp(1.9rem,5.4vw,2.6rem);color:var(--navy)}
+.block .sub{color:#6b4c22;font-weight:700;margin-top:-6px}
+.reveal{transform:translateY(18px);transition:transform .7s cubic-bezier(.22,1,.36,1)}
+.reveal.in{transform:none}
+.fact{background:linear-gradient(135deg,#123a63,#1663b8);color:#fff;border-radius:20px;padding:22px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.fact::before{content:"⚙️";position:absolute;inset-inline-end:-14px;bottom:-30px;font-size:7.5rem;opacity:.16;animation:spin 22s linear infinite}
+.fact h2{color:#ffd97a}.fact p{font-size:1.14rem;margin:.2em 0 .8em;max-width:760px;position:relative;z-index:1}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#3d2408;font-weight:900;border-radius:999px;padding:10px 24px;box-shadow:0 8px 18px rgba(180,120,10,.4);transition:transform .2s}
+.btn:hover{transform:translateY(-3px) scale(1.03)}
+.btn.alt{background:var(--navy);color:#ffe9b0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:18px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:20px;text-align:start;box-shadow:0 8px 20px rgba(90,60,20,.12);position:relative;overflow:hidden;transition:transform .28s,box-shadow .28s;width:100%}
+.card::before{content:"";position:absolute;top:0;inset-inline:0;height:8px;background:var(--c,#1663b8)}
+.card:hover{transform:translateY(-7px);box-shadow:0 18px 32px rgba(90,60,20,.22)}
+.card .e{font-size:2.3rem}.card h3{font-size:1.4rem;color:var(--navy);margin:.15em 0}
+.card p{margin:0;color:#5d4630;font-size:.96rem;line-height:1.6}
+.card .open{color:var(--orange);font-weight:900;margin-top:10px;display:inline-block}
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px;margin-top:18px}
+.tool{background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px 12px;text-align:center;box-shadow:0 6px 14px rgba(90,60,20,.10);transition:transform .25s}
+.tool:hover{transform:translateY(-6px) rotate(-1deg)}
+.tool .e{font-size:2.1rem;display:block}.tool b{display:block;color:var(--navy)}.tool span{font-size:.86rem;color:#6b5136;line-height:1.5;display:block}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 12px 26px rgba(90,60,20,.14);margin-top:18px}
+.progress{height:20px;background:#eadfc8;border-radius:999px;overflow:hidden;border:2px solid var(--line)}
+.progress i{display:block;height:100%;width:0;border-radius:999px;background:repeating-linear-gradient(45deg,var(--gold) 0 16px,var(--orange) 16px 32px);transition:width .7s cubic-bezier(.22,1,.36,1)}
+.favlist{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+.favlist button{background:#fff3d6;border:2px solid var(--gold);border-radius:999px;padding:7px 16px;font-weight:800}
+.quizopt{display:block;width:100%;text-align:start;background:#fff;border:2.5px solid var(--line);border-radius:14px;padding:13px 18px;margin:9px 0;font-weight:700;transition:transform .18s,border-color .18s}
+.quizopt:hover{transform:translateX(-5px);border-color:var(--blue)}
+.quizopt.right{background:#dff5df;border-color:#2e9e4f}.quizopt.wrong{background:#ffe0e0;border-color:#d6343f}
+.flashwrap{perspective:1100px;max-width:560px;margin:18px auto 0}
+.flash{position:relative;width:100%;min-height:230px;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.34,1.3,.64,1);padding:0}
+.flash.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:24px;text-align:center;box-shadow:var(--shadow)}
+.face.front{background:linear-gradient(140deg,#123a63,#1663b8);color:#fff}
+.face.back{background:linear-gradient(140deg,#fff6df,#ffe9b0);color:#4a2c0c;transform:rotateY(180deg)}
+.face .big{font-size:1.7rem;font-weight:900;line-height:1.5}.face .hint{opacity:.8;font-weight:700;font-size:.9rem}
+.rowbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+footer{text-align:center;padding:44px 16px 30px;color:#7a5c33;font-weight:700}
+footer .gearline{font-size:1.5rem;letter-spacing:10px}
+/* ===== النافذة ===== */
+#overlay{position:fixed;inset:0;background:rgba(10,22,40,.66);backdrop-filter:blur(4px);z-index:50;display:none;align-items:flex-end;justify-content:center}
+#overlay.show{display:flex}
+#sheet{position:relative;background:#fffaf1;width:min(860px,100%);max-height:92dvh;overflow:auto;border-radius:26px 26px 0 0;padding:0 0 calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));animation:sheetUp .45s cubic-bezier(.22,1.2,.36,1);box-shadow:0 -18px 50px rgba(0,0,0,.45)}
+@keyframes sheetUp{from{transform:translateY(70px);opacity:0}to{transform:none;opacity:1}}
+.sheethead{position:sticky;top:0;z-index:3;color:#fff;padding:22px 24px 16px;border-radius:26px 26px 0 0;overflow:hidden}
+.sheethead::after{content:"⚙️";position:absolute;inset-inline-end:6px;top:-26px;font-size:6rem;opacity:.22;animation:spin 16s linear infinite}
+.sheethead h2{font-size:2.1rem;color:#fff;margin:0;text-shadow:0 3px 6px rgba(0,0,0,.35)}
+.sheethead p{margin:2px 0 0;color:rgba(255,255,255,.94)}
+.sheetbody{padding:20px 24px 4px}
+.sheetbody h3{color:var(--navy);font-size:1.45rem;margin-top:1.1em}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:#eef4fb;border:2px solid #c9dcf2;color:#123a63;border-radius:999px;padding:5px 15px;font-weight:800;font-size:.94rem}
+.items{display:grid;gap:11px}
+.item{background:#fff;border:2px solid var(--line);border-radius:14px;padding:13px 17px}
+.item b{color:var(--navy)}.item p{margin:2px 0 0;color:#5d4630}
+.widget{background:linear-gradient(150deg,#0e2a47,#1663b8);color:#fff;border-radius:18px;padding:20px;margin-top:12px;box-shadow:0 14px 28px rgba(14,42,71,.35)}
+.widget h3{color:#ffd97a;margin-top:0}
+.widget .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.widget label{font-weight:800;font-size:.94rem;display:block}
+.widget input{width:100%;margin-top:5px;min-height:48px;border-radius:12px;border:2.5px solid rgba(255,255,255,.5);padding:8px 14px;font-size:1.1rem;font-weight:800;color:var(--navy);background:#fffdf7}
+.wresult{background:rgba(255,255,255,.13);border:1.5px dashed rgba(255,217,122,.8);border-radius:14px;padding:14px 18px;margin-top:15px;font-size:1.12rem;font-weight:700;line-height:1.9}
+.wresult b{color:#ffd97a;font-size:1.3rem}
+.closeX{position:absolute;top:14px;inset-inline-end:16px;z-index:60;width:46px;height:46px;border-radius:50%;background:rgba(0,0,0,.32);color:#fff;font-size:1.25rem;font-weight:900}
+.favbtn{background:#fff3d6;border:2.5px solid var(--gold);border-radius:999px;padding:9px 22px;font-weight:900}
+.spark{position:fixed;z-index:80;pointer-events:none;font-size:1.15rem;animation:sparkFly .85s ease-out forwards}
+@keyframes sparkFly{to{transform:translate(var(--dx),var(--dy)) rotate(220deg) scale(.3);opacity:0}}
+.hidden{display:none!important}
+@media(max-width:760px){
+ .spines{grid-template-columns:repeat(3,1fr);gap:9px}.spine{min-height:112px;padding:13px 4px 10px}.spine .n{font-size:.88rem}.spine .e{font-size:1.65rem}
+ .books,.drawers{grid-template-columns:repeat(2,1fr);gap:10px}.book{min-height:118px;padding:15px 13px}.drawer{min-height:106px}
+ .cabinet{padding:122px 12px 18px;border-width:7px}.lamp{width:84px}.lamp .cone{width:130px;height:110px}.hero{padding-top:40px}
+ .gears{width:88px;height:70px;opacity:.55;top:2px}.blueprint{width:38vw;opacity:.4;top:4px}
+ .sheetbody{padding:16px 16px 4px}.panel{padding:18px}
+}
+@media(max-width:430px){.books{grid-template-columns:1fr}.drawers{grid-template-columns:repeat(2,1fr)}.drawer .plate{font-size:.88rem;padding:3px 9px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="scene" id="top">
+ <canvas id="sparks" aria-hidden="true"></canvas>
+ <div class="dust" id="dust" aria-hidden="true"></div>
+ <svg class="gears" viewBox="0 0 220 170" aria-hidden="true">
+  <g class="gear g1"><circle cx="62" cy="62" r="40" fill="none" stroke="#f2b01e" stroke-width="17" stroke-dasharray="13 9"/><circle cx="62" cy="62" r="27" fill="none" stroke="#ffd97a" stroke-width="5"/><circle cx="62" cy="62" r="9" fill="#f2b01e"/></g>
+  <g class="gear g2"><circle cx="140" cy="44" r="27" fill="none" stroke="#8ec9ff" stroke-width="13" stroke-dasharray="10 7.5"/><circle cx="140" cy="44" r="16" fill="none" stroke="#cfe9ff" stroke-width="4"/><circle cx="140" cy="44" r="6" fill="#8ec9ff"/></g>
+  <g class="gear g3"><circle cx="152" cy="118" r="21" fill="none" stroke="#ff9a4d" stroke-width="11" stroke-dasharray="8.5 6"/><circle cx="152" cy="118" r="5" fill="#ff9a4d"/></g>
+ </svg>
+ <svg class="blueprint" viewBox="0 0 340 170" aria-hidden="true">
+  <path d="M10 140 H330 M30 140 V80 M90 140 V55 M150 140 V40 M210 140 V55 M270 140 V80 M310 140 V105 M30 80 L90 55 L150 40 L210 55 L270 80 L310 105 M30 140 L90 55 M90 140 L150 40 M150 140 L210 55 M210 140 L270 80 M270 140 L310 105"/>
+  <circle cx="150" cy="40" r="7"/><circle cx="90" cy="55" r="5"/><circle cx="210" cy="55" r="5"/>
+  <path class="thin" d="M10 156 H330 M10 148 V164 M330 148 V164"/>
+ </svg>
+ <div class="wrap">
+  <div class="hero">
+   <span class="badge">⚙️ دولاب المهندس المضيء ⚙️</span>
+   <h1>المكتبة <span class="gold">الهندسية</span></h1>
+   <p>افتح الرفوف والأدراج، جرّب الحاسبات، والعب بالبطاقات والاختبار — رحلة كاملة في عالم الهندسة وأدواتها، من الجسور العملاقة لحد الروبوتات الذكية.</p>
+   <div class="stats">
+    <div><b>15</b><span>تخصصًا هندسيًا</span></div>
+    <div><b>6</b><span>كتب على الرف</span></div>
+    <div><b>9</b><span>أدراج مليانة</span></div>
+    <div><b>15</b><span>تجربة وحاسبة</span></div>
+   </div>
+   <div class="searchbar">
+    <span class="ic">🔍</span>
+    <input id="search" type="search" placeholder="ابحث هنا… مثال: روبوتات" aria-label="بحث في المكتبة الهندسية">
+   </div>
+   <div id="searchMsg" role="status"></div>
+  </div>
+
+  <div class="cabinet cork" id="cabinet">
+   <div class="lamp l1" aria-hidden="true"><div class="cord"></div><div class="shade"></div><div class="bulb"></div><div class="cone"></div></div>
+   <div class="lamp l2" aria-hidden="true"><div class="cord"></div><div class="shade"></div><div class="bulb"></div><div class="cone"></div></div>
+   <div class="shelf-label"><h2>🏗️ رفّ التخصصات الهندسية</h2><p>اضغط أي تخصص عشان يفتح لك شرحه وأدواته وتجربته التفاعلية</p></div>
+   <div class="spines" id="shelf"></div>
+   <div class="plank"></div>
+   <div class="shelf-label"><h2>📚 رفّ الكتب</h2><p>ستة كتب تفتح لك أبواب الهندسة كلها</p></div>
+   <div class="books" id="books"></div>
+   <div class="plank"></div>
+   <div class="shelf-label"><h2>🗄️ الأدراج التسعة</h2><p>اسحب أي درج… كل درج فيه كنز</p></div>
+   <div class="drawers" id="drawers"></div>
+  </div>
+ </div>
+</header>
+<main class="wrap">
+ <section class="block reveal">
+  <div class="fact">
+   <h2>💡 معلومة اليوم الهندسية</h2>
+   <p id="dailyFact"></p>
+   <button class="btn" id="newFact">🔄 معلومة تانية</button>
+  </div>
+ </section>
+
+ <section class="block reveal" id="specSection">
+  <h2>⚙️ التخصصات الخمسة عشر</h2>
+  <p class="sub">كل تخصص له شرح وأهم تطبيقاته وأدواته وحاسبة خاصة بيه</p>
+  <div class="grid" id="specGrid"></div>
+ </section>
+
+ <section class="block reveal" id="toolsSection">
+  <h2>🧰 عدّة المهندس</h2>
+  <p class="sub">الأدوات اللي ما يستغناش عنها أي مهندس في الورشة والموقع والمكتب</p>
+  <div class="tools" id="toolsGrid"></div>
+ </section>
+
+ <section class="block reveal">
+  <h2>⭐ تقدّمك ومفضلتك</h2>
+  <p class="sub">كل ما تفتح تخصص أو كتاب أو درج، شريط تقدّمك بيزيد</p>
+  <div class="panel">
+   <p id="progText" style="font-weight:900;margin-top:0"></p>
+   <div class="progress"><i id="progFill"></i></div>
+   <h3 style="color:var(--navy);margin:20px 0 0">❤️ مفضلتك (<span id="favCount">0</span>)</h3>
+   <div class="favlist" id="favList"><span style="color:#7a5c33;font-weight:700">لسه ما ضفتش حاجة — افتح أي تخصص واضغط «أضف للمفضلة».</span></div>
+  </div>
+ </section>
+
+ <section class="block reveal">
+  <h2>🏆 الاختبار الهندسي</h2>
+  <p class="sub">10 أسئلة سريعة… يا ترى هتجيب كام نجمة؟</p>
+  <div class="panel" id="quizPanel"></div>
+ </section>
+
+ <section class="block reveal">
+  <h2>🃏 بطاقات التعلّم</h2>
+  <p class="sub">اضغط البطاقة عشان تقلب وتشوف الإجابة</p>
+  <div class="flashwrap">
+   <button class="flash" id="flashCard" aria-label="بطاقة تعلم قابلة للقلب">
+    <span class="face front"><span class="big" id="flashQ"></span><span class="hint">👆 اضغط عشان تقلب</span></span>
+    <span class="face back"><span class="big" id="flashA"></span><span class="hint" id="flashCount"></span></span>
+   </button>
+  </div>
+  <div class="rowbtns">
+   <button class="btn alt" id="flashPrev">⬅️ اللي قبلها</button>
+   <button class="btn" id="flashShuffle">🔀 اخلط البطاقات</button>
+   <button class="btn alt" id="flashNext">اللي بعدها ➡️</button>
+  </div>
+ </section>
+</main>
+<footer>
+ <div class="gearline">⚙️ 🔩 ⚙️</div>
+ <p>المكتبة الهندسية — اتعملت بحب لكل مهندس صغير وكبير 🏗️<br>الحاسبات هنا تعليمية للتجربة والفهم، وأي مشروع حقيقي لازم يراجعه مهندس متخصص.</p>
+</footer>
+
+<div id="overlay" role="dialog" aria-modal="true">
+ <button class="closeX" id="closeSheet" aria-label="إغلاق">✕</button>
+ <div id="sheet">
+  <div id="sheetContent"></div>
+ </div>
+</div>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=(n,d=2)=>{if(!isFinite(n))return"—";const v=Math.round(n*10**d)/10**d;return v.toLocaleString("ar-EG",{maximumFractionDigits:d})};
+
+const REFS=[
+ ["MIT OpenCourseWare — كورسات هندسة مجانية من معهد MIT","https://ocw.mit.edu/search/?t=Mechanical+Engineering"],
+ ["The Engineering ToolBox — حاسبات وجداول هندسية","https://www.engineeringtoolbox.com/"],
+ ["Khan Academy — الهندسة الكهربائية خطوة بخطوة","https://en.khanacademy.org/science/electrical-engineering"]
+];
+
+const SPECS=[
+{id:"civil",n:"الهندسة المدنية",e:"🏗️",c:"#e8641c",d:"مهندس المدني هو اللي بيبني العالم حوالينا: كباري وطرق وسدود ومبانٍ عملاقة تقف ثابتة ضد الزلازل والرياح. شغله يبدأ من دراسة التربة، ويمر بحساب الأحمال، وينتهي بمنشأة آمنة تعيش عشرات السنين.",p:["الجسور المعلّقة والكباري العلوية","السدود ومحطات تنقية المياه","الطرق السريعة والأنفاق والمترو","ناطحات السحاب والأساسات العميقة"],t:["أوتوكاد AutoCAD","SAP2000 وETABS للتحليل الإنشائي","محطة المساحة Total Station","ميزان القامة والشريط المتري","خوذة وسترة أمان"],w:{t:"حاسبة حمل الكمرة (الجسر الصغير)",f:[["طول البحر L (متر)",6],["الحمل الموزع w (كيلونيوتن/متر)",10]],calc:(L,w)=>`رد فعل كل ركيزة = <b>${fmt(w*L/2)} كيلونيوتن</b><br>أقصى عزم انحناء في المنتصف = wL²/8 = <b>${fmt(w*L*L/8)} كيلونيوتن·متر</b><br>كل ما البحر يطول، العزم بيزيد بمربع الطول… عشان كده الكباري الطويلة محتاجة كابلات وأبراج!`}},
+{id:"arch",n:"الهندسة المعمارية",e:"🏛️",c:"#9b59b6",d:"المعماري هو الفنان المهندس: يرسم شكل المبنى من بره وجوه، ويوازن بين الجمال والوظيفة والإضاءة والتهوية. كل بيت مريح وكل مبنى يخطف العين وراه معماري فكّر في الإنسان قبل الخرسانة.",p:["تصميم الفيلات والمباني السكنية","المتاحف والمباني الثقافية الأيقونية","تخطيط المدن والأحياء الجديدة","التصميم الداخلي والإضاءة الطبيعية"],t:["Revit وAutoCAD","SketchUp و3ds Max للنمذجة","Lumion للإخراج الواقعي","لوحة الرسم والمسطرة T","نظارة الواقع الافتراضي للجولة داخل التصميم"],w:{t:"حاسبة مساحة الغرفة والدهان",f:[["طول الغرفة (متر)",5],["عرض الغرفة (متر)",4],["ارتفاع الحائط (متر)",3]],calc:(a,b,h)=>`مساحة الأرضية = <b>${fmt(a*b)} متر²</b><br>مساحة الحوائط للدهان ≈ <b>${fmt(2*(a+b)*h)} متر²</b><br>هتحتاج حوالي <b>${fmt(2*(a+b)*h/10,1)} لتر</b> دهان للوش الواحد (اللتر يغطي ~10 متر²).`}},
+{id:"mech",n:"الهندسة الميكانيكية",e:"⚙️",c:"#1663b8",d:"أمّ الهندسات! الميكانيكا هي علم الحركة والطاقة والحرارة: من محرك العربية والتكييف، لحد التوربينات العملاقة والروبوتات. أي حاجة بتتحرك أو بتسخن أو بتبرد، وراها مهندس ميكانيكا.",p:["محركات السيارات والطائرات","أنظمة التكييف والتبريد HVAC","المصاعد والرافعات والآلات الصناعية","توربينات توليد الكهرباء"],t:["SolidWorks للتصميم ثلاثي الأبعاد","ANSYS للمحاكاة والتحليل","المخرطة وآلة التفريز CNC","القدمة ذات الورنية (البوكليز)","مفتاح العزم Torque Wrench"],w:{t:"حاسبة العزم والقدرة",f:[["القوة F (نيوتن)",50],["ذراع العزم r (متر)",0.4],["سرعة الدوران (لفة/دقيقة)",1200]],calc:(F,r,rpm)=>{const T=F*r,P=T*rpm*2*Math.PI/60;return `العزم T = F × r = <b>${fmt(T)} نيوتن·متر</b><br>القدرة عند ${fmt(rpm,0)} لفة/دقيقة = <b>${fmt(P)} واط</b> (${fmt(P/746,2)} حصان)<br>ذراع أطول = عزم أكبر بنفس القوة، وده سر المفاتيح الطويلة!`}}},
+{id:"elec",n:"الهندسة الكهربائية",e:"⚡",c:"#d9a400",d:"مهندس الكهرباء بيولّد الطاقة وينقلها ويوزعها: من محطات التوليد وخطوط الضغط العالي، لحد موتور المصعد ولوحة التوزيع في بيتك. من غيره الدنيا تضلم حرفيًا.",p:["محطات توليد ونقل الكهرباء","المحركات والمولدات والمحولات","شبكات التوزيع والعدادات الذكية","أنظمة الطاقة الشمسية والرياح"],t:["الملتيميتر Multimeter","بنز الأمبير Clamp Meter","ETAP وMATLAB للمحاكاة","مفكات معزولة وكاشف جهد","جهاز قياس العزل Megger"],w:{t:"حاسبة قانون أوم والقدرة",f:[["الجهد V (فولت)",220],["التيار I (أمبير)",5]],calc:(V,I)=>`المقاومة R = V/I = <b>${fmt(V/I)} أوم</b><br>القدرة P = V × I = <b>${fmt(V*I,0)} واط</b><br>لو اشتغلت ساعة كاملة تستهلك <b>${fmt(V*I/1000,2)} كيلوواط·ساعة</b> من العداد.`}},
+{id:"tron",n:"هندسة الإلكترونيات",e:"🔌",c:"#0f7c86",d:"لو الكهرباء هي العضلات، الإلكترونيات هي المخ: دوائر صغيرة وشرائح ذكية تتحكم في الموبايل والكمبيوتر وكل جهاز ذكي. مهندس الإلكترونيات بيصمم العقل اللي جوه كل جهاز.",p:["الدوائر المتكاملة والشرائح","أجهزة القياس والتحكم الدقيق","الهواتف والأجهزة الذكية","الأنظمة المدمجة Embedded"],t:["الأوسيلوسكوب Oscilloscope","كاوية لحام وقصدير","بردة التجارب Breadboard","Proteus لمحاكاة الدوائر","أردوينو Arduino"],w:{t:"حاسبة مقاومة الليد LED",f:[["جهد المصدر (فولت)",5],["جهد الليد (فولت)",2],["التيار المطلوب (مللي أمبير)",20]],calc:(Vs,Vf,mA)=>{const R=(Vs-Vf)/(mA/1000);return `المقاومة المطلوبة = <b>${fmt(R,0)} أوم</b><br>اختار أقرب قيمة قياسية أكبر شوية (مثلًا 180 أو 220 أوم) عشان الليد يعيش أطول وما يتحرقش 🔥`}}},
+{id:"comp",n:"هندسة الحاسبات والبرمجيات",e:"💻",c:"#5b5bd6",d:"مهندس الحاسبات بيبني العقول الرقمية: برامج وتطبيقات ومواقع وأنظمة تشغيل وألعاب. بيجمع بين فهم الهاردوير وكتابة الكود اللي بيحرّك العالم الرقمي كله.",p:["التطبيقات والمواقع والمنصات","أنظمة التشغيل وقواعد البيانات","الألعاب ومحركات الرسوميات","الأمن السيبراني والشبكات"],t:["VS Code وGit","Python وJavaScript وC++","اللابتوب ولوحة المفاتيح الميكانيكية","Docker والحاويات","أدوات الذكاء الاصطناعي"],w:{t:"محول الأعداد للنظام الثنائي",f:[["اكتب رقمًا عشريًا",42]],calc:n=>{n=Math.max(0,Math.floor(n));return `الرقم ${fmt(n,0)} بالنظام الثنائي = <b dir="ltr">${n.toString(2)}</b><br>وبالنظام الست عشري = <b dir="ltr">${n.toString(16).toUpperCase()}</b><br>الكمبيوتر بيفهم بس صفر وواحد… وكل الصور والأغاني اللي عندك متخزنة كده!`}}},
+{id:"tele",n:"هندسة الاتصالات",e:"📡",c:"#c0398a",d:"مهندس الاتصالات بيوصّل العالم ببعضه: موجات راديو وأقمار صناعية وألياف ضوئية وشبكات 5G. مكالمتك اللي بتسافر آلاف الكيلومترات في ثانية وراها شغله.",p:["شبكات المحمول 4G و5G","الأقمار الصناعية والبث الفضائي","الألياف الضوئية والإنترنت فائق السرعة","الرادار وأنظمة الملاحة GPS"],t:["محلل الطيف Spectrum Analyzer","هوائيات وأطباق استقبال","MATLAB لمعالجة الإشارات","جهاز قياس قدرة الإشارة","كابلات وألياف ضوئية"],w:{t:"حاسبة الطول الموجي",f:[["التردد (ميجاهرتز)",100]],calc:f=>{const lam=299792458/(f*1e6);return `الطول الموجي λ = سرعة الضوء ÷ التردد = <b>${fmt(lam,2)} متر</b><br>الهوائي الفعّال غالبًا طوله ربع الطول الموجي ≈ <b>${fmt(lam/4,2)} متر</b> 📻`}}},
+{id:"aero",n:"هندسة الطيران والفضاء",e:"✈️",c:"#2e86de",d:"من الطيارة اللي بتطير فوق السحاب لحد الصاروخ اللي بيطلع للمريخ: مهندس الطيران والفضاء بيصمم أجنحة ومحركات نفاثة وأنظمة تحكم تخلي الإنسان يطير أبعد وأسرع.",p:["تصميم الطائرات والمروحيات","الصواريخ والأقمار الصناعية","الطائرات المسيّرة الدرونز","محركات نفاثة وأنظمة دفع"],t:["نفق الرياح Wind Tunnel","CATIA وSolidWorks","MATLAB وSimulink","محاكي الطيران","طابعات ثلاثية الأبعاد للنماذج"],w:{t:"حاسبة زمن الرحلة",f:[["المسافة (كيلومتر)",900],["سرعة الطائرة (كم/ساعة)",800]],calc:(d,v)=>{const t=d/v,h=Math.floor(t),m=Math.round((t-h)*60);return `زمن الرحلة ≈ <b>${fmt(h,0)} ساعة و${fmt(m,0)} دقيقة</b><br>وبالسيارة بسرعة 100 كم/ساعة كنت هتاخد ${fmt(d/100,1)} ساعة… الطيارة تكسب ✈️`}}},
+{id:"auto",n:"هندسة السيارات",e:"🚗",c:"#d6343f",d:"مهندس السيارات بيصمم العربية من أول المحرك والفتيس لحد الفرامل وأنظمة الأمان والبطارية الكهربائية. هدفه عربية أسرع وأأمن وأوفر في الطاقة.",p:["محركات الاحتراق والكهرباء","أنظمة الفرامل والتعليق والتوجيه","السيارات الكهربائية والهجينة","أنظمة الأمان والقيادة الذاتية"],t:["جهاز تشخيص الأعطال OBD","الرافعة الهيدروليكية","مفتاح العزم ومفاتيح الربط","CATIA للتصميم","جهاز ضبط الزوايا"],w:{t:"حاسبة استهلاك الوقود",f:[["المسافة المقطوعة (كم)",450],["الوقود المستهلك (لتر)",36]],calc:(d,l)=>`الاستهلاك = <b>${fmt(l/d*100,1)} لتر لكل 100 كم</b><br>يعني العربية بتمشي <b>${fmt(d/l,1)} كم بكل لتر</b> ⛽`}},
+{id:"energy",n:"هندسة البترول والطاقة",e:"🛢️",c:"#8a5a12",d:"مهندس البترول والطاقة بيستخرج كنوز الأرض ويدير طاقة المستقبل: آبار نفط وغاز، ومزارع رياح وألواح شمسية. شغله يوازن بين احتياجات العالم وحماية الكوكب.",p:["حفر واستخراج النفط والغاز","محطات الطاقة الشمسية والرياح","تخزين الطاقة والبطاريات العملاقة","الهيدروجين الأخضر"],t:["أبراج الحفر والمضخات","برامج محاكاة المكامن","الألواح الشمسية والإنفرتر","أجهزة قياس الضغط والحرارة","خرائط جيولوجية"],w:{t:"حاسبة الطاقة الشمسية",f:[["قدرة الألواح (واط)",2000],["ساعات الشمس يوميًا",6]],calc:(w,h)=>`الإنتاج اليومي ≈ <b>${fmt(w*h/1000,1)} كيلوواط·ساعة</b><br>وفي الشهر ≈ <b>${fmt(w*h*30/1000,0)} كيلوواط·ساعة</b> ☀️<br>ده يكفي تشغيل ثلاجة وإضاءة ومراوح بيت صغير تقريبًا.`}},
+{id:"chem",n:"الهندسة الكيميائية",e:"🧪",c:"#27ae60",d:"المهندس الكيميائي بيحوّل المواد الخام لمنتجات نستخدمها كل يوم: أدوية وأسمدة وبلاستيك ووقود ومية نظيفة. بيصمم مصانع عملاقة تفاعلاتها محسوبة بالجرام والثانية.",p:["مصانع الأدوية والأسمدة","تكرير البترول والبتروكيماويات","معالجة المياه وتحليتها","البلاستيك والمواد الجديدة"],t:["المفاعلات والمبادلات الحرارية","Aspen HYSYS للمحاكاة","أجهزة تحليل المختبر","أنابيب وصمامات ومضخات","نظارة وقفازات أمان كيميائية"],w:{t:"حاسبة التركيز المولاري",f:[["عدد المولات (مول)",0.5],["حجم المحلول (لتر)",2]],calc:(n,v)=>`التركيز = المولات ÷ الحجم = <b>${fmt(n/v,3)} مول/لتر</b><br>لو عايز تخففه للنص، زوّد الحجم للضعف بالماء المقطر 🧪`}},
+{id:"ind",n:"الهندسة الصناعية",e:"🏭",c:"#e67e22",d:"مهندس الصناعية هو منظم المصانع والشركات: بيخلي خطوط الإنتاج أسرع، والهدر أقل، والجودة أعلى. بيجمع بين الهندسة والإدارة ودراسة الوقت والحركة.",p:["خطوط إنتاج وتجميع ذكية","إدارة الجودة والتحسين المستمر","سلاسل الإمداد والمخازن","دراسة الوقت والحركة والأتمتة"],t:["ساعة الإيقاف ودراسات الوقت","Excel وبرامج تخطيط ERP","خرائط تدفق العمليات","الروبوتات الصناعية","أدوات Lean وSix Sigma"],w:{t:"حاسبة الإنتاجية والكفاءة",f:[["وحدات منتجة في الوردية",480],["ساعات الوردية",8],["الهدف المطلوب (وحدة)",600]],calc:(u,h,g)=>`الإنتاجية = <b>${fmt(u/h,0)} وحدة/ساعة</b><br>الكفاءة مقارنة بالهدف = <b>${fmt(u/g*100,1)}%</b><br>${u>=g?"🎉 الهدف اتحقق!":"لسه محتاج "+fmt(g-u,0)+" وحدة عشان توصل للهدف."}`}},
+{id:"env",n:"الهندسة البيئية",e:"🌍",c:"#16a085",d:"حارس الكوكب! مهندس البيئة بيعالج المية والهوا والمخلفات، ويصمم مدن خضراء ومحطات تدوير تحمي صحتنا وتحافظ على الأرض للأجيال الجاية.",p:["محطات معالجة الصرف والمياه","تدوير المخلفات وتحويلها لطاقة","مكافحة تلوث الهواء","تقييم الأثر البيئي للمشاريع"],t:["أجهزة قياس جودة الهواء والماء","فلاتر ومحطات معالجة","خرائط GIS البيئية","معدات أخذ العينات","ألواح شمسية وأنظمة خضراء"],w:{t:"حاسبة البصمة الكربونية",f:[["استهلاك الكهرباء شهريًا (كيلوواط·ساعة)",300]],calc:k=>{const co2=k*0.5;return `انبعاثاتك التقريبية = <b>${fmt(co2,0)} كجم CO₂ شهريًا</b><br>محتاج حوالي <b>${fmt(co2/21,1)} شجرة</b> تمتص الكمية دي في سنة 🌳<br>تقليل الاستهلاك 20% يوفر ${fmt(co2*0.2,0)} كجم كل شهر.`}}},
+{id:"bio",n:"الهندسة الطبية الحيوية",e:"🩺",c:"#e84393",d:"حيث تلتقي الهندسة بالطب: أجهزة رنين وأطراف صناعية ذكية وقلوب اصطناعية وأجهزة تنفس. مهندس الطبية الحيوية بيصمم التكنولوجيا اللي بتنقذ الأرواح.",p:["أجهزة التصوير الطبي والرنين","الأطراف الصناعية الذكية","أجهزة القلب والتنفس الصناعي","الهندسة الوراثية والأعضاء المطبوعة"],t:["أجهزة القياس الحيوية","الطابعات ثلاثية الأبعاد الطبية","MATLAB لمعالجة الإشارات الحيوية","المستشعرات الطبية","برامج النمذجة التشريحية"],w:{t:"حاسبة معدل المحلول الوريدي",f:[["حجم المحلول (ملليلتر)",500],["الزمن المطلوب (ساعة)",4]],calc:(v,h)=>`المعدل = <b>${fmt(v/h,0)} مل/ساعة</b><br>يعني حوالي <b>${fmt(v/h/60*20,0)} نقطة/دقيقة</b> (لو عامل التنقيط 20 نقطة/مل) 💧<br>حساب تعليمي — التنفيذ الطبي لازم بإشراف متخصص.`}},
+{id:"robo",n:"الروبوتات والذكاء الاصطناعي",e:"🤖",c:"#6c3483",d:"مهندس الروبوتات بيبني آلات تشوف وتتحرك وتفكر: روبوتات مصانع وجراحة واستكشاف فضاء، وذكاء اصطناعي يتعلم من البيانات. ده مستقبل الهندسة كله بيتحرك هنا.",p:["روبوتات المصانع والجراحة","السيارات ذاتية القيادة","المساعدات الذكية والشات بوت","روبوتات استكشاف الفضاء"],t:["أردوينو وراسبيري باي","محركات سيرفو ومستشعرات","Python ومكتبات الذكاء الاصطناعي","طابعة ثلاثية الأبعاد","كاميرات رؤية حاسوبية"],w:{t:"حاسبة زمن تشغيل الروبوت",f:[["سعة البطارية (مللي أمبير·ساعة)",5000],["استهلاك الروبوت (مللي أمبير)",800]],calc:(cap,cur)=>{const t=cap/cur,h=Math.floor(t),m=Math.round((t-h)*60);return `زمن التشغيل ≈ <b>${fmt(h,0)} ساعة و${fmt(m,0)} دقيقة</b> 🔋<br>لو خففت سرعة المحركات للنص، الاستهلاك يقل والزمن يطول تقريبًا للضعف.`}}}
+];
+</script>
+<script>
+"use strict";
+const BOOKS=[
+{id:"b1",n:"أهم مجالات الهندسة",e:"🧭",c:"#1663b8",s:"خريطة سريعة لأكبر فروع الهندسة وازاي تختار بينها",items:[
+["الهندسة المدنية والمعمارية","بناء المدن: مبانٍ وكباري وطرق وتصميم يراعي الإنسان والبيئة. لو بتحب تشوف شغلك واقف قدامك سنين، ده مجالك."],
+["الميكانيكا والكهرباء","قلب الصناعة: آلات ومحركات وطاقة وأنظمة تحكم. أكبر تخصصين من حيث فرص الشغل في المصانع ومحطات الطاقة."],
+["الحاسبات والإلكترونيات والاتصالات","عالم الرقمية: برمجيات وشرائح وشبكات وذكاء اصطناعي. الأسرع نموًا والأكثر طلبًا عالميًا."],
+["الطيران والسيارات والروبوتات","هندسة الحركة الذكية: طائرات وعربيات وروبوتات تجمع ميكانيكا وكهرباء وبرمجة في منتج واحد."],
+["الكيميائية والبيئية والطبية الحيوية","هندسة الحياة: أدوية ومياه نظيفة وأجهزة طبية وطاقة نظيفة تحمي الإنسان والكوكب."],
+["ازاي تختار تخصصك؟","اسأل نفسك: بتحب الرسم ولا البرمجة؟ الشغل الميداني ولا المكتب؟ جرّب مشاريع صغيرة في كل مجال قبل ما تقرر."]]},
+{id:"b2",n:"أبرز مؤلفين في الهندسة",e:"✍️",c:"#9b59b6",s:"كتب غيّرت طريقة تفكير المهندسين حول العالم",items:[
+["شيجلي — تصميم الماكينات","مرجع مهندسي الميكانيكا الأول في تصميم الأعمدة والتروس والمحامل، يدرّس في جامعات العالم من عقود."],
+["بير وجنستون — ميكانيكا المواد","الكتاب الأشهر لشرح الإجهاد والانفعال والانحناء بأسلوب واضح وأمثلة عملية."],
+["سادات — الدوائر الكهربائية","من أبسط وأقوى كتب تحليل الدوائر الكهربائية لطلاب كهرباء وإلكترونيات."],
+["كورمن — مقدمة في الخوارزميات","إنجيل مهندسي البرمجيات في الخوارزميات وهياكل البيانات، مرجع لا غنى عنه."],
+["الجزري — الجامع بين العلم والعمل","كتاب بديع الزمان الجزري من القرن الثاني عشر، فيه تصاميم آلات وساعات مائية سبقت عصرها بقرون."],
+["فيتروفيوس — عن العمارة","أقدم كتاب معماري وصلنا من روما القديمة، وضع قواعد النسب والجمال في المباني."]]},
+{id:"b3",n:"أبرز المهندسين في التاريخ",e:"👷",c:"#e8641c",s:"عباقرة بنوا حضارات وغيّروا شكل العالم",items:[
+["إمحوتب (مصر القديمة)","مهندس الهرم المدرج في سقارة من حوالي 4700 سنة، ويعتبر أول مهندس معروف بالاسم في التاريخ."],
+["بديع الزمان الجزري","مهندس مسلم اخترع آلات وساعات ومضخات، ووصف أكثر من خمسين جهازًا ميكانيكيًا في كتابه الشهير."],
+["ليوناردو دا فينشي","رسام ومهندس رسم تصاميم لطائرات ودبابات وجسور قبل تنفيذها بقرون."],
+["نيكولا تسلا","رائد التيار المتردد والمحرك الحثي، لولاه ما وصلت الكهرباء لبيوتنا بالشكل الحالي."],
+["غوستاف إيفل","مهندس برج إيفل في باريس، أثبت أن الحديد ممكن يبني أطول وأجمل المنشآت."],
+["زها حديد","معمارية عراقية عالمية، أول امرأة تفوز بجائزة بريتزكر، ومبانيها الانسيابية أيقونات في مدن العالم."]]},
+{id:"b4",n:"معلومات مهمة عن الهندسة",e:"📌",c:"#0f7c86",s:"حقائق وأرقام لازم كل مهندس يعرفها",items:[
+["أصل كلمة مهندس","من الفارسية «أندازه» بمعنى القياس والتقدير، فالمهندس هو صاحب القياس الدقيق والتخطيط."],
+["وحدات لا غنى عنها","المتر والكيلوجرام والثانية والأمبير والكلفن: نظام الوحدات الدولي SI هو لغة المهندسين المشتركة."],
+["عامل الأمان","المهندس لا يصمم على الحد بالضبط، بل يضيف معامل أمان يحمي المنشأة من المفاجآت والأخطاء."],
+["الرياضيات والفيزياء","التفاضل والجبر الخطي والميكانيكا والكهرباء هي العدة الأساسية قبل أي تخصص."],
+["أخلاقيات المهنة","سلامة الناس قبل أي شيء: توقيع المهندس مسؤولية قانونية وأخلاقية عن كل ما يصممه."],
+["التعلم المستمر","الأدوات تتغير كل سنة، والمهندس الناجح يتعلم برامج وتقنيات جديدة طوال حياته."]]},
+{id:"b5",n:"أشهر الإنجازات الهندسية",e:"🏆",c:"#d9a400",s:"مشاريع عملاقة أبهرت البشرية",items:[
+["أهرامات الجيزة","ملايين الأحجار الضخمة رُفعت بدقة مذهلة من آلاف السنين، وما زالت من أعظم ألغاز الهندسة."],
+["سد هوفر ونفق المانش","سدود وأنفاق تحت البحر ربطت مدنًا ودولًا وغيّرت حياة الملايين."],
+["برج خليفة","أطول مبنى في العالم بارتفاع 828 مترًا، تحفة إنشائية تقاوم الرياح بشكلها المتدرج."],
+["محطة الفضاء الدولية","أكبر منشأة بناها الإنسان خارج الأرض، تجمع مهندسين من دول كثيرة في مدار حول الكوكب."],
+["الإنترنت والهاتف الذكي","شبكة تصل مليارات البشر في ثوانٍ، إنجاز هندسي غيّر التعليم والتجارة والتواصل."],
+["قناة السويس","شريان ملاحي عالمي حفره الإنسان ليربط البحرين الأحمر والمتوسط ويختصر رحلات السفن."]]},
+{id:"b6",n:"درجات الهندسة",e:"🎓",c:"#27ae60",s:"من البكالوريوس لحد الدكتوراه والاعتماد المهني",items:[
+["بكالوريوس الهندسة","الدرجة الأساسية، عادة خمس سنوات في مصر وكثير من الدول العربية، فيها أساسيات وتخصص ومشروع تخرج."],
+["الدبلوم والماجستير","دراسات عليا للتعمق في مجال دقيق أو الانتقال لمجال جديد، وتفتح أبواب البحث والتدريس."],
+["الدكتوراه","أعلى درجة أكاديمية، بحث أصيل يضيف معرفة جديدة، وطريق الأستاذ الجامعي والباحث."],
+["الاعتماد المهني","عضوية نقابة المهندسين وشهادات مثل PE وPMP تثبت كفاءتك وتسمح لك بالتوقيع على المشاريع."],
+["شهادات احترافية","شهادات في البرامج والإدارة والجودة مثل PMP وSix Sigma ترفع قيمتك في سوق العمل."],
+["التدريب العملي","الخبرة في المواقع والمصانع أثناء الدراسة تصنع الفرق الحقيقي عند التوظيف."]]}
+];
+
+const DRAWERS=[
+{id:"d1",n:"تاريخ الهندسة",e:"📜",c:"#8a5a12",s:"من الهرم لحد محطة الفضاء",items:[
+["العصور القديمة","المصريون بنوا الأهرامات والمعابد، والرومان شبكات الطرق والقنوات المائية والخرسانة."],
+["العصر الإسلامي","الجزري والخوارزمي وابن الهيثم أسسوا الميكانيكا والجبر والبصريات وطوّروا آلات الري والساعات."],
+["الثورة الصناعية","المحرك البخاري غيّر المصانع والنقل، وبدأت الهندسة الحديثة بتخصصاتها المعروفة."],
+["عصر الكهرباء","المولدات والمحركات والمصابيح نقلت العالم لعصر الطاقة والاتصالات."],
+["عصر الفضاء والرقمية","الصواريخ والأقمار والكمبيوتر والإنترنت والذكاء الاصطناعي: هندسة اليوم تصنع المستقبل."]]},
+{id:"d2",n:"مهندسون مسلمون",e:"🌙",c:"#16a085",s:"عباقرة أضاءوا طريق الهندسة",items:[
+["بديع الزمان الجزري","صاحب كتاب الحيل الهندسية، اخترع عمود الكرنك ومضخات وساعات مائية مذهلة."],
+["الخوارزمي","مؤسس علم الجبر، وكلمة «خوارزمية» Algorithm مشتقة من اسمه حتى اليوم."],
+["ابن الهيثم","رائد البصريات والمنهج العلمي التجريبي، درس الضوء والعدسات والكاميرا المظلمة."],
+["ثابت بن قرة","طوّر الميكانيكا والفلك وترجم وشرح أعمال اليونان وطوّرها."],
+["سنان باشا","المعماري العثماني العظيم، بنى مئات المساجد والجسور والقباب العملاقة."]]},
+{id:"d3",n:"مهندسو العالم",e:"🌐",c:"#1663b8",s:"أسماء صنعت العصر الحديث",items:[
+["جيمس وات","طوّر المحرك البخاري فانطلقت الثورة الصناعية في العالم."],
+["توماس إديسون","نظام الإضاءة الكهربائية والمصباح العملي وأكثر من ألف اختراع."],
+["نيكولا تسلا","التيار المتردد والمحركات الحثية وأساس شبكات الكهرباء الحديثة."],
+["الأخوان رايت","أول طائرة ناجحة في التاريخ عام 1903، بداية عصر الطيران."],
+["تيم بيرنرز لي","مخترع الشبكة العنكبوتية العالمية WWW التي نتصفحها كل يوم."]]},
+{id:"d4",n:"دليل التخصصات",e:"🧭",c:"#e67e22",s:"اختار تخصصك على مزاجك",items:[
+["بتحب الرسم والتصميم؟","العمارة والميكانيكا والتصميم الصناعي أنسب لك."],
+["بتحب البرمجة والمنطق؟","حاسبات واتصالات وروبوتات وذكاء اصطناعي عالمك."],
+["بتحب الشغل الميداني؟","مدني وبترول وبيئة: مواقع ومشاريع على الأرض."],
+["بتحب الكيمياء والأحياء؟","كيميائية وطبية حيوية وبيئية تجمع العلم بالتطبيق."],
+["بتحب العربيات والطيارات؟","سيارات وطيران وميكانيكا هي طريقك للسرعة."]]},
+{id:"d5",n:"مستقبل الهندسة",e:"🔮",c:"#6c3483",s:"إيه اللي جاي بكرة؟",items:[
+["الذكاء الاصطناعي","تصميم ومحاكاة وصيانة تنبؤية بمساعدة نماذج ذكية في كل تخصص."],
+["الطاقة النظيفة","شمس ورياح وهيدروجين أخضر وبطاريات عملاقة تحل محل الوقود الأحفوري."],
+["المدن الذكية","حساسات وبيانات تدير المرور والطاقة والمياه لحظة بلحظة."],
+["الطباعة ثلاثية الأبعاد","بيوت وأعضاء وأجزاء طائرات تُطبع طبقة فوق طبقة."],
+["استكشاف الفضاء","قواعد على القمر ورحلات للمريخ تحتاج كل تخصصات الهندسة معًا."]]},
+{id:"d6",n:"الابتكار في الهندسة",e:"💡",c:"#d9a400",s:"ازاي تولد الأفكار العبقرية؟",items:[
+["لاحظ المشكلة","كل اختراع بدأ بسؤال: ليه الحاجة دي صعبة؟ الابتكار يبدأ من ملاحظة يومية."],
+["جرّب بسرعة","نموذج أولي بسيط بأردوينو أو كرتون أفضل من فكرة عظيمة على الورق فقط."],
+["ادمج تخصصات","الروبوت ميكانيكا وكهرباء وبرمجة معًا: أجمل الابتكارات على حدود التخصصات."],
+["اتعلم من الفشل","كل تجربة فاشلة معلومة جديدة، والمهندس المبتكر لا يخاف المحاولة."],
+["وثّق وشارك","سجّل أفكارك واعرضها، فالتعليقات تطوّر الفكرة أسرع مما تتخيل."]]},
+{id:"d7",n:"بطاقات تعلّم",e:"🃏",c:"#c0398a",s:"مصطلحات هندسية في جيبك",items:[
+["العزم Torque","قوة الالتفاف حول محور، ويقاس بالنيوتن·متر."],
+["الإجهاد Stress","القوة الداخلية لكل وحدة مساحة داخل المادة."],
+["القدرة Power","معدل بذل الشغل أو استهلاك الطاقة، وتقاس بالواط."],
+["الكفاءة Efficiency","نسبة الخرج المفيد إلى الدخل الكلي، دائمًا أقل من 100%."],
+["عامل الأمان","هامش حماية يضيفه المهندس فوق الأحمال المتوقعة."],
+["جرّب البطاقات تحت 👇","انزل لقسم بطاقات التعلم واقلّبها واحدة واحدة."]]},
+{id:"d8",n:"مواقع موثوقة",e:"🔗",c:"#0f7c86",s:"مصادر تتعلم منها بثقة",items:[]},
+{id:"d9",n:"عدّة المهندس",e:"🧰",c:"#d6343f",s:"شنطة الأدوات الكاملة",items:[
+["أدوات القياس","شريط متري، قدمة ورنية، ميزان ماء، ملتيميتر: القياس الدقيق نصف الشغل."],
+["أدوات الربط والفك","مفكات، مفاتيح ربط، مفتاح عزم، زرادية: عدة كل ورشة وموقع."],
+["أدوات السلامة","خوذة، نظارة أمان، قفازات، سترة عاكسة، حذاء أمان: سلامتك أولًا دائمًا."],
+["أدوات إلكترونية","كاوية لحام، أردوينو، بردة تجارب، أسلاك توصيل لبناء النماذج."],
+["أدوات رقمية","لابتوب وبرامج CAD ومحاكاة وطابعة ثلاثية الأبعاد: ورشة المهندس الحديثة."]]}
+];
+
+const TOOLS=[
+["🪛","مفكات","فك وربط المسامير بأنواعها"],["🔧","مفاتيح ربط","شد الصواميل والمسامير"],["📏","شريط قياس","قياس الأطوال في الموقع"],["⚖️","ميزان ماء","التأكد من الاستواء الأفقي"],
+["⛑️","خوذة أمان","حماية الرأس في المواقع"],["🥽","نظارة أمان","حماية العين من الشرار والغبار"],["🧤","قفازات","حماية اليدين أثناء الشغل"],["🔌","ملتيميتر","قياس الجهد والتيار والمقاومة"],
+["🖥️","أوتوكاد","الرسم الهندسي ثنائي الأبعاد"],["🧊","سوليدووركس","التصميم الميكانيكي ثلاثي الأبعاد"],["📊","ماتلاب","الحسابات والمحاكاة والتحكم"],["🤖","أردوينو","بناء نماذج إلكترونية ذكية"],
+["🖨️","طابعة ثلاثية","تصنيع النماذج الأولية"],["📐","مسطرة وزاوية","رسم وقياس الزوايا بدقة"],["🔦","كشاف","فحص الأماكن المظلمة"],["🧲","مغناطيس","التقاط المسامير الصغيرة"],
+["✂️","قصافة أسلاك","قطع وتعرية الأسلاك"],["🔨","شاكوش","الطرق والتثبيت"],["🪚","منشار","قطع الخشب والمعادن الخفيفة"],["🎒","شنطة العدة","تجمع كل أدواتك في مكان واحد"]
+];
+
+const FACTS=[
+"برج خليفة ارتفاعه 828 مترًا، وشكله المتدرج مصمم خصيصًا عشان يشتت قوى الرياح وما يهتزش.",
+"كلمة «خوارزمية» جاية من اسم العالم المسلم الخوارزمي، وكل برامج الكمبيوتر شغالة بفكرته.",
+"الجزري اخترع عمود الكرنك من أكثر من 800 سنة، وهو نفس المبدأ اللي شغال في محركات العربيات لحد النهاردة.",
+"جسر البوابة الذهبية كابلاته لو اتفكت خيوطها تلف حوالين الأرض أكثر من ثلاث مرات.",
+"الطيارة بتطير لأن جناحها بيولّد قوة رفع أكبر من وزنها، وكل ده محسوب بمعادلات ديناميكا الهواء.",
+"أول مهندس معروف بالاسم في التاريخ هو إمحوتب، مهندس الهرم المدرج في سقارة.",
+"الخرسانة هي أكثر مادة مصنوعة بيستخدمها الإنسان بعد الماء، وروما القديمة اخترعت نوعًا منها يعيش آلاف السنين.",
+"محطة الفضاء الدولية بتلف حوالين الأرض كل 93 دقيقة تقريبًا بسرعة 28 ألف كم/ساعة.",
+"مقاومة الليد الصغيرة اللي بتحميه من الاحتراق بتتحسب بقانون أوم اللي عمره أكثر من 190 سنة.",
+"سد عالي زي السد العالي بيحوّل طاقة حركة المياه لكهرباء تكفي ملايين البيوت."
+];
+
+const QUIZ=[
+["إيه وحدة قياس القوة؟",["الواط","النيوتن","الأوم","المتر"],1],
+["قانون أوم بيقول إيه؟",["V = I × R","P = m × g","F = m × a²","E = mc³"],0],
+["أطول مبنى في العالم حاليًا؟",["برج إيفل","برج خليفة","الأهرامات","برج بيزا"],1],
+["مين أول مهندس معروف بالاسم؟",["تسلا","إمحوتب","إديسون","دا فينشي"],1],
+["العزم يساوي إيه؟",["القوة ÷ المسافة","القوة × ذراع العزم","الكتلة × السرعة","الجهد × التيار"],1],
+["أي تخصص بيصمم الكباري والسدود؟",["المدنية","الكيميائية","الاتصالات","الصناعية"],0],
+["سرعة الضوء تقريبًا كام؟",["300 كم/ساعة","300 ألف كم/ثانية","1000 كم/ثانية","30 ألف كم/ساعة"],1],
+["الأردوينو بيستخدم في إيه؟",["حفر الآبار","بناء نماذج إلكترونية وروبوتات","دهان الحوائط","قياس الزلازل فقط"],1],
+["عامل الأمان في التصميم هدفه؟",["تقليل التكلفة","حماية المنشأة من الأحمال المفاجئة","تسريع البناء","تجميل الشكل"],1],
+["القدرة الكهربائية P تساوي؟",["V ÷ I","V × I","I ÷ R","V + R"],1]
+];
+
+const CARDS=[
+["إيه هو العزم؟","قوة الالتفاف حول محور = القوة × ذراع العزم، ويقاس بالنيوتن·متر ⚙️"],
+["قانون أوم؟","الجهد = التيار × المقاومة (V = I × R) ⚡"],
+["إيه عامل الأمان؟","هامش حماية فوق الحمل المتوقع عشان المنشأة تستحمل المفاجآت 🏗️"],
+["القدرة الميكانيكية؟","الشغل المبذول في الثانية، وتقاس بالواط أو الحصان 🐎"],
+["إيه الفرق بين الكتلة والوزن؟","الكتلة ثابتة بالكيلوجرام، والوزن قوة الجاذبية عليها بالنيوتن 🌍"],
+["الطول الموجي λ؟","سرعة الموجة ÷ ترددها، وكل ما التردد يعلى الطول يقصر 📡"],
+["إيه الكفاءة؟","الخرج المفيد ÷ الدخل الكلي × 100، ودايمًا أقل من 100% 📈"],
+["مين الجزري؟","مهندس مسلم عبقري اخترع آلات وساعات ومضخات من 800 سنة 🌙"],
+["إيه وظيفة المحول؟","يرفع أو يخفض الجهد الكهربائي لنقل الطاقة بكفاءة 🔌"],
+["ليه الكباري المعلقة فيها كابلات؟","الكابلات تشيل الحمل بالشد وتنقله للأبراج، فتقدر تعبر بحور طويلة 🌉"],
+["إيه النظام الثنائي؟","لغة الكمبيوتر: صفر وواحد بس، وكل البيانات متخزنة بيها 💻"],
+["أهم أداة سلامة في الموقع؟","الخوذة ونظارة الأمان والقفازات… سلامتك قبل أي شغل ⛑️"]
+];
+</script>
+<script>
+"use strict";
+const opened=new Set(), favs=new Map();
+const TOTAL=SPECS.length+BOOKS.length+DRAWERS.length;
+
+function burst(x,y){
+ const icons=["✨","⚙️","⭐","🔩","💛"];
+ for(let i=0;i<14;i++){
+  const s=document.createElement("span");s.className="spark";s.textContent=icons[i%icons.length];
+  s.style.left=x+"px";s.style.top=y+"px";
+  const a=Math.random()*Math.PI*2,d=60+Math.random()*110;
+  s.style.setProperty("--dx",Math.cos(a)*d+"px");s.style.setProperty("--dy",Math.sin(a)*d-50+"px");
+  document.body.appendChild(s);setTimeout(()=>s.remove(),900);
+ }
+}
+function updateProgress(){
+ $("#progText").textContent=`فتحت ${opened.size} من ${TOTAL} (${Math.round(opened.size/TOTAL*100)}%) ${opened.size===TOTAL?"🎉 برافو! خلصت المكتبة كلها يا بطل الهندسة!":""}`;
+ $("#progFill").style.width=(opened.size/TOTAL*100)+"%";
+ $("#favCount").textContent=favs.size;
+ const fl=$("#favList");
+ if(!favs.size){fl.innerHTML='<span style="color:#7a5c33;font-weight:700">لسه ما ضفتش حاجة — افتح أي تخصص واضغط «أضف للمفضلة».</span>';}
+ else{fl.innerHTML=[...favs.values()].map(f=>`<button data-fav="${f.kind}:${f.id}">${f.e} ${esc(f.n)}</button>`).join("");
+  fl.querySelectorAll("[data-fav]").forEach(b=>b.onclick=ev=>{const[k,id]=b.dataset.fav.split(":");openItem(k,id,ev)});}
+ $$(".spine").forEach(el=>{const d=el.querySelector(".favdot");if(d)d.textContent=favs.has("spec:"+el.dataset.id)?"⭐":"";});
+}
+
+/* ===== بناء الرفوف ===== */
+$("#shelf").innerHTML=SPECS.map(s=>`<button class="spine searchable" data-kind="spec" data-id="${s.id}" data-text="${esc(s.n+" "+s.t.join(" "))}" style="background:linear-gradient(180deg,${s.c},${s.c}cc 70%,#00000055),${s.c}"><span class="favdot"></span><span class="e">${s.e}</span><span class="n">${esc(s.n.replace("الهندسة ","").replace("هندسة ",""))}</span></button>`).join("");
+$("#books").innerHTML=BOOKS.map(b=>`<button class="book searchable" data-kind="book" data-id="${b.id}" data-text="${esc(b.n+" "+b.s)}" style="background:linear-gradient(150deg,${b.c},#00000066),${b.c}"><span class="e">${b.e}</span><h3>${esc(b.n)}</h3><p>${esc(b.s)}</p></button>`).join("");
+$("#drawers").innerHTML=DRAWERS.map(d=>`<button class="drawer searchable" data-kind="drawer" data-id="${d.id}" data-text="${esc(d.n+" "+d.s)}"><span class="e">${d.e}</span><span class="plate">${esc(d.n)}</span><span class="handle"></span></button>`).join("");
+$("#specGrid").innerHTML=SPECS.map(s=>`<button class="card searchable" data-kind="spec" data-id="${s.id}" data-text="${esc(s.n+" "+s.d+" "+s.t.join(" "))}" style="--c:${s.c}"><span class="e">${s.e}</span><h3>${esc(s.n)}</h3><p>${esc(s.d.split(".")[0])}.</p><span class="open">افتح التخصص وحاسبته ←</span></button>`).join("");
+$("#toolsGrid").innerHTML=TOOLS.map(t=>`<div class="tool searchable" data-text="${esc(t[1]+" "+t[2])}"><span class="e">${t[0]}</span><b>${esc(t[1])}</b><span>${esc(t[2])}</span></div>`).join("");
+$$("[data-kind]").forEach(el=>el.addEventListener("click",ev=>openItem(el.dataset.kind,el.dataset.id,ev)));
+
+/* ===== فتح العناصر ===== */
+function findItem(kind,id){return kind==="spec"?SPECS.find(x=>x.id===id):kind==="book"?BOOKS.find(x=>x.id===id):DRAWERS.find(x=>x.id===id)}
+function openItem(kind,id,ev){
+ const it=findItem(kind,id);if(!it)return;
+ if(ev&&ev.clientX)burst(ev.clientX,ev.clientY);
+ opened.add(kind+":"+id);updateProgress();
+ const favKey=kind+":"+id,isFav=favs.has(favKey);
+ let html=`<div class="sheethead" style="background:linear-gradient(140deg,${it.c},#0e2a47)"><h2>${it.e} ${esc(it.n)}</h2><p>${esc(it.s||it.d.split(".")[0]+".")}</p></div><div class="sheetbody">`;
+ html+=`<button class="favbtn" id="favToggle">${isFav?"⭐ في مفضلتك — اضغط للإزالة":"☆ أضف للمفضلة"}</button>`;
+ if(kind==="spec"){
+  html+=`<h3>📖 عن التخصص</h3><p>${esc(it.d)}</p>`;
+  html+=`<h3>🏆 أهم المشاريع والتطبيقات</h3><div class="items">${it.p.map(p=>`<div class="item"><b>${esc(p)}</b></div>`).join("")}</div>`;
+  html+=`<h3>🧰 أدواته وبرامجه</h3><div class="chips">${it.t.map(t=>`<span>${esc(t)}</span>`).join("")}</div>`;
+  html+=`<div class="widget"><h3>🧪 تجربة تفاعلية: ${esc(it.w.t)}</h3><div class="fields">${it.w.f.map((f,i)=>`<label>${esc(f[0])}<input id="w${i}" type="number" inputmode="decimal" step="any" value="${f[1]}"></label>`).join("")}</div><div class="wresult" id="wResult"></div><p style="margin:12px 0 0"><button class="btn" id="wGo">⚙️ احسب</button></p></div>`;
+  html+=`<h3>🔗 مراجع ومواقع موثوقة</h3><div class="items">${REFS.map(r=>`<div class="item"><a href="${r[1]}" target="_blank" rel="noopener">${esc(r[0])} ↗</a></div>`).join("")}</div>`;
+ }else{
+  const items=it.id==="d8"?REFS.map(r=>[r[0],"اضغط الرابط في قسم المراجع تحت عشان تفتحه في المتصفح."]):it.items;
+  html+=`<div class="items" style="margin-top:16px">${items.map(x=>`<div class="item"><b>${esc(x[0])}</b><p>${esc(x[1])}</p></div>`).join("")}</div>`;
+  if(it.id==="d8")html+=`<h3>🔗 الروابط</h3><div class="items">${REFS.map(r=>`<div class="item"><a href="${r[1]}" target="_blank" rel="noopener">${esc(r[0])} ↗</a></div>`).join("")}</div>`;
+  if(it.id==="d7")html+=`<p style="margin-top:16px"><button class="btn" id="goFlash">🃏 روح لبطاقات التعلم</button></p>`;
+  if(it.id==="d9")html+=`<p style="margin-top:16px"><button class="btn" id="goTools">🧰 شوف عدّة المهندس كاملة</button></p>`;
+ }
+ html+=`<p style="text-align:center;margin-top:22px"><button class="btn alt" id="closeBottom">✕ إغلاق</button></p></div>`;
+ $("#sheetContent").innerHTML=html;
+ $("#closeBottom").onclick=closeSheet;
+ $("#overlay").classList.add("show");document.body.style.overflow="hidden";$("#sheet").scrollTop=0;
+ $("#favToggle").onclick=e=>{
+   if(favs.has(favKey))favs.delete(favKey);else{favs.set(favKey,{kind,id,n:it.n,e:it.e});burst(e.clientX,e.clientY);}
+   updateProgress();openItemKeep(kind,id);
+ };
+ if(kind==="spec"){
+  const run=()=>{const vals=it.w.f.map((f,i)=>parseFloat($("#w"+i).value)||0);$("#wResult").innerHTML=it.w.calc(...vals);};
+  $("#wGo").onclick=e=>{run();burst(e.clientX,e.clientY);};
+  it.w.f.forEach((f,i)=>$("#w"+i).addEventListener("input",run));run();
+ }
+ const gf=$("#goFlash");if(gf)gf.onclick=()=>{closeSheet();$("#flashCard").scrollIntoView({behavior:"smooth",block:"center"});};
+ const gt=$("#goTools");if(gt)gt.onclick=()=>{closeSheet();$("#toolsSection").scrollIntoView({behavior:"smooth"});};
+}
+function openItemKeep(kind,id){const st=$("#sheet").scrollTop;openItem(kind,id,null);$("#sheet").scrollTop=st;}
+function closeSheet(){$("#overlay").classList.remove("show");document.body.style.overflow="";}
+$("#closeSheet").onclick=closeSheet;
+$("#overlay").addEventListener("click",e=>{if(e.target.id==="overlay")closeSheet();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet();});
+
+/* ===== بحث فوري ===== */
+$("#search").addEventListener("input",e=>{
+ const q=e.target.value.trim();let shown=0;
+ $$(".searchable").forEach(el=>{
+  const hit=!q||el.dataset.text.includes(q);
+  el.classList.toggle("hidden",!hit);if(hit)shown++;
+ });
+ $("#searchMsg").textContent=q?(shown?`لقينا ${shown} نتيجة عن «${q}» 🔍`:`ما لقيناش حاجة عن «${q}»… جرّب كلمة تانية 🤔`):"";
+});
+
+/* ===== معلومة اليوم ===== */
+let factIdx=Math.floor(Date.now()/86400000)%FACTS.length;
+const showFact=()=>{$("#dailyFact").textContent=FACTS[factIdx%FACTS.length];};
+showFact();
+$("#newFact").onclick=e=>{factIdx++;showFact();burst(e.clientX,e.clientY);};
+
+/* ===== الاختبار ===== */
+let qi=0,score=0,answered=false;
+function renderQuiz(){
+ const p=$("#quizPanel");
+ if(qi>=QUIZ.length){
+  const stars=score>=9?"⭐⭐⭐":score>=7?"⭐⭐":score>=5?"⭐":"💪";
+  p.innerHTML=`<h3 style="color:var(--navy);font-size:1.8rem">خلصت الاختبار! ${stars}</h3><p style="font-size:1.2rem">جبت <b>${score} من ${QUIZ.length}</b> — ${score>=8?"إنت مهندس المستقبل رسميًا! 🏆":score>=5?"بداية قوية، كمّل استكشاف المكتبة! ⚙️":"افتح الرفوف والأدراج وارجع جرّب تاني 💡"}</p><button class="btn" id="quizRestart">🔄 العب تاني</button>`;
+  $("#quizRestart").onclick=()=>{qi=0;score=0;renderQuiz();};
+  return;
+ }
+ const[q,opts,ans]=QUIZ[qi];answered=false;
+ p.innerHTML=`<p style="font-weight:900;color:#7a5c33;margin-top:0">السؤال ${qi+1} من ${QUIZ.length} — نتيجتك لحد دلوقتي: ${score} ⭐</p><h3 style="color:var(--navy);font-size:1.55rem">${esc(q)}</h3>${opts.map((o,i)=>`<button class="quizopt" data-i="${i}">${esc(o)}</button>`).join("")}<p id="quizFeed" style="font-weight:900;min-height:1.7em"></p>`;
+ p.querySelectorAll(".quizopt").forEach(b=>b.onclick=e=>{
+  if(answered)return;answered=true;const i=+b.dataset.i;
+  p.querySelectorAll(".quizopt").forEach((x,j)=>{if(j===ans)x.classList.add("right");else if(j===i)x.classList.add("wrong");});
+  if(i===ans){score++;$("#quizFeed").textContent="✅ صح يا بطل!";burst(e.clientX,e.clientY);}
+  else $("#quizFeed").textContent="❌ مش دي… الإجابة الصح متعلمة بالأخضر.";
+  const nx=document.createElement("button");nx.className="btn";nx.textContent=qi===QUIZ.length-1?"شوف النتيجة 🏆":"السؤال اللي بعده ➡️";
+  nx.onclick=()=>{qi++;renderQuiz();};p.appendChild(nx);
+ });
+}
+renderQuiz();
+
+/* ===== بطاقات التعلم ===== */
+let order=CARDS.map((_,i)=>i),ci=0;
+function showCard(){
+ const[q,a]=CARDS[order[ci]];
+ $("#flashCard").classList.remove("flip");
+ setTimeout(()=>{$("#flashQ").textContent=q;$("#flashA").textContent=a;$("#flashCount").textContent=`بطاقة ${ci+1} من ${CARDS.length}`;},$("#flashCard").classList.contains("flip")?200:0);
+ $("#flashQ").textContent=q;$("#flashA").textContent=a;$("#flashCount").textContent=`بطاقة ${ci+1} من ${CARDS.length}`;
+}
+$("#flashCard").onclick=e=>{$("#flashCard").classList.toggle("flip");burst(e.clientX,e.clientY);};
+$("#flashNext").onclick=()=>{ci=(ci+1)%CARDS.length;showCard();};
+$("#flashPrev").onclick=()=>{ci=(ci-1+CARDS.length)%CARDS.length;showCard();};
+$("#flashShuffle").onclick=e=>{order.sort(()=>Math.random()-.5);ci=0;showCard();burst(e.clientX,e.clientY);};
+showCard();
+
+/* ===== مؤثرات: غبار + شرارات لحام + دخول متدرج ===== */
+const dust=$("#dust");
+for(let i=0;i<26;i++){const d=document.createElement("i");const sz=4+Math.random()*9;
+ d.style.width=d.style.height=sz+"px";d.style.insetInlineStart=(Math.random()*100)+"%";
+ d.style.animationDuration=(9+Math.random()*14)+"s";d.style.animationDelay=(-Math.random()*16)+"s";dust.appendChild(d);}
+
+const cv=$("#sparks"),ctx=cv.getContext("2d");let W,H,parts=[];
+function sizeCanvas(){const r=cv.parentElement.getBoundingClientRect();W=cv.width=r.width;H=cv.height=r.height;}
+sizeCanvas();addEventListener("resize",sizeCanvas);
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function spawn(){parts.push({x:Math.random()*W,y:H*0.25+Math.random()*H*0.5,vx:(Math.random()-.5)*1.6,vy:-(.6+Math.random()*1.8),life:1,r:.8+Math.random()*1.9});}
+function tick(){
+ ctx.clearRect(0,0,W,H);
+ if(parts.length<70&&Math.random()<.55)spawn();
+ parts=parts.filter(p=>p.life>0);
+ for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.012;p.life-=.008;
+  ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);
+  ctx.fillStyle=`rgba(255,${150+Math.floor(80*p.life)},40,${p.life*.9})`;
+  ctx.shadowColor="rgba(255,170,40,.95)";ctx.shadowBlur=9;ctx.fill();}
+ requestAnimationFrame(tick);
+}
+if(!reduced)tick();
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{threshold:.08});
+$$(".reveal").forEach(el=>io.observe(el));
+updateProgress();
+</script>
+</body>
+</html>
